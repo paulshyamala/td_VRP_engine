@@ -179,3 +179,14 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+# Raw downloaded data (not tracked)
+data/raw/
+
+# Source documents from TD / Solactive (link to them in the README instead)
+*.pdf
+factsheet
+Factsheet_*
+Guideline-Solactive*
+pricing_sup-*
+TDN7464*
+*.code-workspace

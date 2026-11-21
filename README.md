@@ -1,0 +1,3 @@
+# TD Canada Utilities 200 AR Autocallable Coupon Notes (Series 3686F): Pricing Engine
+
+This project prices TD's Canada Utilities 200 AR Index-Linked Autocallable Coupon Notes, Series 3686F (Fundserv TDN7464). It simulates the Solactive Canada Utilities 200 AR Index with Monte Carlo and applies the note's coupon, auto-call and barrier rules to each simulated path to estimate the note's fair value. It then breaks the $100 issue price into its components (the bond-like part, the coupon stream, the auto-call and the downside put). It also replays the rules on historical index data to show how past notes would have paid out. The note's rules are written out in plain English in [rules.md](rules.md).
