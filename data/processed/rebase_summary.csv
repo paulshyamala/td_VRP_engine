@@ -1,0 +1,16 @@
+section,item,value
+note_statistics,called early,0.642710
+note_statistics,called at obs 12,0.287690
+note_statistics,average coupons paid,27.725340
+note_statistics,"coupons paid, % of scheduled",0.636205
+note_statistics,below 75% at maturity,0.287310
+note_statistics,average loss given a loss ($),49.004621
+note_statistics,expected life (years),3.645408
+gap,base value,93.699639
+gap,TD estimated value,96.340000
+gap,gap,2.640361
+gap,Step 1: spread 73bp -> 0bp at sigma 14.18%,1.820587
+gap_share,Step 1: spread 73bp -> 0bp at sigma 14.18%,0.689522
+gap,Step 2: sigma 14.18% -> 13.56% at 0bp,0.818974
+gap_share,Step 2: sigma 14.18% -> 13.56% at 0bp,0.310175
+implied_sigma,at 73bp,0.121423

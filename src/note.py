@@ -18,7 +18,7 @@ class NoteTerms:
     decrement_points: float = 200.0  # index decrement per year (not used here)
 
 
-def payoff(path, initial_level, terms=NoteTerms()):
+def payoff(path, initial_level, terms=NoteTerms(), allow_call=True):
     """Return the note's cash flows for one path of index closes.
 
     path: the AR index closing levels on the valuation dates, observation 1..n_obs.
@@ -26,6 +26,8 @@ def payoff(path, initial_level, terms=NoteTerms()):
     Returns a list of (obs_number, cash_flow) tuples in date order. A month's coupon
     and any principal paid that month are combined into one cash flow. The list
     stops at the call date or at maturity.
+    allow_call=False switches the auto-call off, so the note always runs to
+    maturity (used to split the price into its parts).
     """
     if len(path) != terms.n_obs:
         raise ValueError(f"path must have {terms.n_obs} levels, got {len(path)}")
@@ -49,7 +51,7 @@ def payoff(path, initial_level, terms=NoteTerms()):
             coupon = terms.principal * terms.coupon_rate
 
         # b) Autocall: from first_call_obs on, before maturity.
-        if m >= terms.first_call_obs and m < terms.n_obs and level >= call_level:
+        if allow_call and m >= terms.first_call_obs and m < terms.n_obs and level >= call_level:
             cash_flows.append((m, terms.principal + coupon))
             return cash_flows
 

@@ -42,6 +42,13 @@ def last_calendar_days(prices, days, end):
     return between(prices, end - pd.Timedelta(days=days), end)
 
 
+def vol_to_pricing_date(ticker="ZUT.TO", years=5, pricing_date="2026-09-25"):
+    """Annualized vol over the `years` years ending on the pricing date (base_case.BASE_SIGMA)."""
+    end = pd.Timestamp(pricing_date)
+    start = end - pd.DateOffset(years=years)
+    return annualized_vol(between(download_prices(ticker), start, end))
+
+
 def last_years(prices, years):
     """The part of the series from `years` years before its last date."""
     start = prices.index[-1] - pd.DateOffset(years=years)

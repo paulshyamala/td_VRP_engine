@@ -1,0 +1,44 @@
+section,item,value
+edgar_summary,all | fee_pct | n,24.0000
+edgar_summary,all | fee_pct | median,2.2300
+edgar_summary,all | fee_pct | min,0.7000
+edgar_summary,all | fee_pct | max,7.7200
+edgar_summary,all | fee_pct_per_year | n,24.0000
+edgar_summary,all | fee_pct_per_year | median,0.7124
+edgar_summary,all | fee_pct_per_year | min,0.3124
+edgar_summary,all | fee_pct_per_year | max,3.8364
+edgar_summary,index/ETF | fee_pct | n,20.0000
+edgar_summary,index/ETF | fee_pct | median,2.1550
+edgar_summary,index/ETF | fee_pct | min,0.9400
+edgar_summary,index/ETF | fee_pct | max,6.3100
+edgar_summary,index/ETF | fee_pct_per_year | n,20.0000
+edgar_summary,index/ETF | fee_pct_per_year | median,0.5560
+edgar_summary,index/ETF | fee_pct_per_year | min,0.3124
+edgar_summary,index/ETF | fee_pct_per_year | max,1.9672
+edgar_summary,term >= 5y | fee_pct | n,2.0000
+edgar_summary,term >= 5y | fee_pct | median,4.6100
+edgar_summary,term >= 5y | fee_pct | min,3.5600
+edgar_summary,term >= 5y | fee_pct | max,5.6600
+edgar_summary,term >= 5y | fee_pct_per_year | n,2.0000
+edgar_summary,term >= 5y | fee_pct_per_year | median,0.9197
+edgar_summary,term >= 5y | fee_pct_per_year | min,0.7102
+edgar_summary,term >= 5y | fee_pct_per_year | max,1.1291
+gap_dollars,"Base value (sigma 14.18%, 73bp)",93.6996
+gap_dollars,TD estimated value,96.3400
+gap_dollars,Gap to explain,2.6404
+gap_share,Gap to explain,1.0000
+gap_dollars,Credit spread alone: 73bp -> 0bp at sigma 14.18%,1.8206
+gap_share,Credit spread alone: 73bp -> 0bp at sigma 14.18%,0.6895
+gap_dollars,Volatility alone: 14.18% -> 12.14% at 73bp,2.6404
+gap_share,Volatility alone: 14.18% -> 12.14% at 73bp,1.0000
+gap_dollars,"Sequential, step 1: 73bp -> 0bp at sigma 14.18%",1.8206
+gap_share,"Sequential, step 1: 73bp -> 0bp at sigma 14.18%",0.6895
+gap_dollars,"Sequential, step 2: 14.18% -> 13.56% at 0bp",0.8190
+gap_share,"Sequential, step 2: 14.18% -> 13.56% at 0bp",0.3102
+note_statistics,called early,0.6427
+note_statistics,called at obs 12,0.2877
+note_statistics,average coupons paid,27.7253
+note_statistics,"coupons paid, % of scheduled",0.6362
+note_statistics,below 75% at maturity,0.2873
+note_statistics,average loss given a loss ($),49.0046
+note_statistics,expected life (years),3.6454

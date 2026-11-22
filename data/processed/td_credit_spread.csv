@@ -1,0 +1,8 @@
+kind,pricing_date,maturity_date,term_years,coupon_pct,spread_bp,bail_inable,issue,filing_url,used_in_estimate
+bond,2026-07-21,2029-07-27,3.0171,4.8470,55.0000,yes,"US$1,250,000,000 4.847% SENIOR MEDIUM-TERM NOTES, SERIES F, DUE 2029",https://www.sec.gov/Archives/edgar/data/947263/000119312526310919/d113918dfwp.htm,False
+bond,2026-09-21,2028-09-28,2.0205,5.1980,45.0000,yes,"US$1,000,000,000 5.198% SENIOR MEDIUM-TERM NOTES, SERIES F, DUE 2028",https://www.sec.gov/Archives/edgar/data/947263/000119312526397040/d170588dfwp.htm,False
+bond,2026-09-21,2031-09-29,5.0212,5.4730,65.0000,yes,"US$1,100,000,000 5.473% SENIOR MEDIUM-TERM NOTES, SERIES F, DUE 2031",https://www.sec.gov/Archives/edgar/data/947263/000119312526397038/d165159dfwp.htm,True
+bond,2026-09-21,2036-09-29,10.0233,5.8010,85.0000,yes,"US$1,250,000,000 5.801% SENIOR MEDIUM-TERM NOTES, SERIES F, DUE 2036",https://www.sec.gov/Archives/edgar/data/947263/000119312526397041/d177977dfwp.htm,True
+estimate_7y,2026-09-25,,7.0300,,73.0000,,TD 7.03-year USD senior spread (linear in term between 5.02y (+65bp) and 10.02y (+85bp)),,
+fred_cross_check,2026-09-25,,,,69.0000,,ICE BofA US Corporate A OAS (BAMLC0A3CA),,
+fred_cross_check,2026-09-25,,,,59.0000,,ICE BofA US Corporate AA OAS (BAMLC0A2CAA),,

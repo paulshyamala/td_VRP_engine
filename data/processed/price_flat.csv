@@ -1,0 +1,5 @@
+case,sigma,credit_spread_bp,fair_value,se,implied_fee,pct_called_early,pct_below_barrier,avg_coupons_paid,expected_life_years,seconds
+base,0.1520,0,93.7925,0.0829,6.2075,0.6303,0.3150,26.0098,3.6680,6.4967
+base,0.1520,75,91.9802,0.0826,8.0198,0.6303,0.3150,26.0098,3.6680,6.2495
+vol_check,0.1050,75,98.2066,0.0685,1.7934,0.5670,0.3166,34.6617,4.0566,6.1245
+vol_check,0.1780,75,89.3847,0.0899,10.6153,0.6465,0.3148,23.0986,3.5612,6.2594

@@ -1,0 +1,31 @@
+case,sigma,credit_spread_bp,piece,label,value,se,pct_of_100
+earlier_base_15.2pct_75bp,0.152000,75,bond,Bond floor,72.823464,0.000000,0.728235
+earlier_base_15.2pct_75bp,0.152000,75,coupons_nocall,Coupons (no call),38.417743,0.045356,0.384177
+earlier_base_15.2pct_75bp,0.152000,75,put_nocall,Short put (no call),15.419333,0.058858,0.154193
+earlier_base_15.2pct_75bp,0.152000,75,value_nocall,= Value without call,95.821875,0.099909,0.958219
+earlier_base_15.2pct_75bp,0.152000,75,lost_coupons,  Lost coupons,-21.325922,0.056806,-0.213259
+earlier_base_15.2pct_75bp,0.152000,75,early_principal,  Early principal,13.320580,0.033435,0.133206
+earlier_base_15.2pct_75bp,0.152000,75,avoided_losses,  Avoided losses,4.684130,0.036071,0.046841
+earlier_base_15.2pct_75bp,0.152000,75,autocall,Autocall (sum of the three),-3.321211,0.051882,-0.033212
+earlier_base_15.2pct_75bp,0.152000,75,value,= Fair value,92.500664,0.079938,0.925007
+earlier_base_15.2pct_75bp,0.152000,75,fee,Fee (100 - fair value),7.499336,0.079938,0.074993
+earlier_implied_sigma_75bp,0.121062,75,bond,Bond floor,72.823464,0.000000,0.728235
+earlier_implied_sigma_75bp,0.121062,75,coupons_nocall,Coupons (no call),41.089182,0.040447,0.410892
+earlier_implied_sigma_75bp,0.121062,75,put_nocall,Short put (no call),12.262581,0.051272,0.122626
+earlier_implied_sigma_75bp,0.121062,75,value_nocall,= Value without call,101.650066,0.088043,1.016501
+earlier_implied_sigma_75bp,0.121062,75,lost_coupons,  Lost coupons,-20.948976,0.057828,-0.209490
+earlier_implied_sigma_75bp,0.121062,75,early_principal,  Early principal,12.569513,0.033554,0.125695
+earlier_implied_sigma_75bp,0.121062,75,avoided_losses,  Avoided losses,3.069697,0.028232,0.030697
+earlier_implied_sigma_75bp,0.121062,75,autocall,Autocall (sum of the three),-5.309765,0.042535,-0.053098
+earlier_implied_sigma_75bp,0.121062,75,value,= Fair value,96.340301,0.069819,0.963403
+earlier_implied_sigma_75bp,0.121062,75,fee,Fee (100 - fair value),3.659699,0.069819,0.036597
+base,0.141830,73,bond,Bond floor,72.925888,0.000000,0.729259
+base,0.141830,73,coupons_nocall,Coupons (no call),39.270482,0.044005,0.392705
+base,0.141830,73,put_nocall,Short put (no call),14.428429,0.056550,0.144284
+base,0.141830,73,value_nocall,= Value without call,97.767941,0.096435,0.977679
+base,0.141830,73,lost_coupons,  Lost coupons,-21.303652,0.057169,-0.213037
+base,0.141830,73,early_principal,  Early principal,13.074535,0.033362,0.130745
+base,0.141830,73,avoided_losses,  Avoided losses,4.160815,0.033658,0.041608
+base,0.141830,73,autocall,Autocall (sum of the three),-4.068302,0.048940,-0.040683
+base,0.141830,73,value,= Fair value,93.699639,0.076724,0.936996
+base,0.141830,73,fee,Fee (100 - fair value),6.300361,0.076724,0.063004
