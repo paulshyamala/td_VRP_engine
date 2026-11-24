@@ -2,9 +2,11 @@
 import numpy as np
 import pytest
 
+from base_case import BASE_SIGMA, BASE_SPREAD
+from curve import load_curve
 from index import monthly_obs, tr_to_ar
 from note import NoteTerms, payoff, summarize
-from pricer import AR0, payoff_matrix, price_note
+from pricer import AR0, discounted_value, payoff_matrix, price_note, simulate_cash_flows
 from schedule import business_day_grid, day_counts, payment_year_fractions, valuation_dates
 
 N = 84
@@ -92,3 +94,13 @@ def test_same_seed_same_price():
     a = price_note(0.03, 0.152, n_paths=2000, seed=7, batch_size=1000)
     b = price_note(0.03, 0.152, n_paths=2000, seed=7, batch_size=1000)
     assert a["fair_value"] == b["fair_value"]
+
+
+def test_rediscounting_matches_price_note():
+    curve = load_curve()
+    batches, t_pay = simulate_cash_flows(curve, BASE_SIGMA, n_paths=10000, seed=42)
+    for spread in [BASE_SPREAD, 0.0]:
+        expected = price_note(None, BASE_SIGMA, spread, 10000, 42, curve=curve)
+        value, se = discounted_value(batches, t_pay, curve, spread)
+        assert value == expected["fair_value"]
+        assert se == expected["se"]

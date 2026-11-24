@@ -1,0 +1,98 @@
+proxy,period,basis,item,value
+XIU.TO,all,IRR vs GoC 7y at issue,finished notes,313.0
+XIU.TO,all,IRR vs GoC 7y at issue,notes with a GoC yield,298.0
+XIU.TO,all,IRR vs GoC 7y at issue,notes excluded (no GoC yield),15.0
+XIU.TO,all,IRR vs GoC 7y at issue,mean IRR minus GoC,0.05607104353147918
+XIU.TO,all,IRR vs GoC 7y at issue,median IRR minus GoC,0.0586826929998768
+XIU.TO,all,IRR vs GoC 7y at issue,% IRR above GoC,0.9865771812080537
+XIU.TO,all,vs holding the ETF over the note's life (biased towards the ETF after early calls),mean hold return,0.14835817752380379
+XIU.TO,all,vs holding the ETF over the note's life (biased towards the ETF after early calls),median hold return,0.1200894609645693
+XIU.TO,all,vs holding the ETF over the note's life (biased towards the ETF after early calls),mean IRR minus hold,-0.0664479357742172
+XIU.TO,all,vs holding the ETF over the note's life (biased towards the ETF after early calls),median IRR minus hold,-0.0357484997202187
+XIU.TO,all,vs holding the ETF over the note's life (biased towards the ETF after early calls),% note beat holding the ETF,0.26198083067092653
+XIU.TO,2007-2008,IRR vs GoC 7y at issue,finished notes,24.0
+XIU.TO,2007-2008,IRR vs GoC 7y at issue,notes with a GoC yield,24.0
+XIU.TO,2007-2008,IRR vs GoC 7y at issue,notes excluded (no GoC yield),0.0
+XIU.TO,2007-2008,IRR vs GoC 7y at issue,mean IRR minus GoC,0.024708474103146628
+XIU.TO,2007-2008,IRR vs GoC 7y at issue,median IRR minus GoC,0.036791737685513054
+XIU.TO,2007-2008,IRR vs GoC 7y at issue,% IRR above GoC,0.875
+XIU.TO,2007-2008,vs holding the ETF over the note's life (biased towards the ETF after early calls),mean hold return,0.09666527591821326
+XIU.TO,2007-2008,vs holding the ETF over the note's life (biased towards the ETF after early calls),median hold return,0.043833861763163104
+XIU.TO,2007-2008,vs holding the ETF over the note's life (biased towards the ETF after early calls),mean IRR minus hold,-0.03391917264839999
+XIU.TO,2007-2008,vs holding the ETF over the note's life (biased towards the ETF after early calls),median IRR minus hold,0.00174520035501815
+XIU.TO,2007-2008,vs holding the ETF over the note's life (biased towards the ETF after early calls),% note beat holding the ETF,0.5416666666666666
+XIU.TO,2019-2020,IRR vs GoC 7y at issue,finished notes,24.0
+XIU.TO,2019-2020,IRR vs GoC 7y at issue,notes with a GoC yield,24.0
+XIU.TO,2019-2020,IRR vs GoC 7y at issue,notes excluded (no GoC yield),0.0
+XIU.TO,2019-2020,IRR vs GoC 7y at issue,mean IRR minus GoC,0.07447905543458311
+XIU.TO,2019-2020,IRR vs GoC 7y at issue,median IRR minus GoC,0.07237625945487115
+XIU.TO,2019-2020,IRR vs GoC 7y at issue,% IRR above GoC,1.0
+XIU.TO,2019-2020,vs holding the ETF over the note's life (biased towards the ETF after early calls),mean hold return,0.19540689549744597
+XIU.TO,2019-2020,vs holding the ETF over the note's life (biased towards the ETF after early calls),median hold return,0.1143979843595567
+XIU.TO,2019-2020,vs holding the ETF over the note's life (biased towards the ETF after early calls),mean IRR minus hold,-0.11022136256286282
+XIU.TO,2019-2020,vs holding the ETF over the note's life (biased towards the ETF after early calls),median IRR minus hold,-0.0313045912690407
+XIU.TO,2019-2020,vs holding the ETF over the note's life (biased towards the ETF after early calls),% note beat holding the ETF,0.16666666666666666
+XIU.TO,all,vs holding the ETF over the same 7 years (note cash flows reinvested at GoC 7y),notes used,226.0
+XIU.TO,all,vs holding the ETF over the same 7 years (note cash flows reinvested at GoC 7y),mean note return 7y,0.042262828663328006
+XIU.TO,all,vs holding the ETF over the same 7 years (note cash flows reinvested at GoC 7y),median note return 7y,0.0438358087374688
+XIU.TO,all,vs holding the ETF over the same 7 years (note cash flows reinvested at GoC 7y),mean hold return 7y,0.07833263592801337
+XIU.TO,all,vs holding the ETF over the same 7 years (note cash flows reinvested at GoC 7y),median hold return 7y,0.07757374259643195
+XIU.TO,all,vs holding the ETF over the same 7 years (note cash flows reinvested at GoC 7y),mean note minus hold 7y,-0.03606980726468534
+XIU.TO,all,vs holding the ETF over the same 7 years (note cash flows reinvested at GoC 7y),median note minus hold 7y,-0.0392669882397862
+XIU.TO,all,vs holding the ETF over the same 7 years (note cash flows reinvested at GoC 7y),% note beat holding the ETF (7y),0.19911504424778761
+XIU.TO,2007-2008,vs holding the ETF over the same 7 years (note cash flows reinvested at GoC 7y),notes used,24.0
+XIU.TO,2007-2008,vs holding the ETF over the same 7 years (note cash flows reinvested at GoC 7y),mean note return 7y,0.04577520684739799
+XIU.TO,2007-2008,vs holding the ETF over the same 7 years (note cash flows reinvested at GoC 7y),median note return 7y,0.04881361016442895
+XIU.TO,2007-2008,vs holding the ETF over the same 7 years (note cash flows reinvested at GoC 7y),mean hold return 7y,0.043544487785294544
+XIU.TO,2007-2008,vs holding the ETF over the same 7 years (note cash flows reinvested at GoC 7y),median hold return 7y,0.037360926625890245
+XIU.TO,2007-2008,vs holding the ETF over the same 7 years (note cash flows reinvested at GoC 7y),mean note minus hold 7y,0.002230719062103396
+XIU.TO,2007-2008,vs holding the ETF over the same 7 years (note cash flows reinvested at GoC 7y),median note minus hold 7y,0.01263863495042615
+XIU.TO,2007-2008,vs holding the ETF over the same 7 years (note cash flows reinvested at GoC 7y),% note beat holding the ETF (7y),0.7916666666666666
+XIU.TO,all,volatility,priced sigma (ZUT 5y historical),0.14183
+XIU.TO,all,volatility,TD-implied sigma (96.34 at 0bp),0.135551
+XIU.TO,all,volatility,mean realized vol,0.14048709366191586
+XIU.TO,all,volatility,median realized vol,0.1287386109631298
+XIU.TO,all,volatility,% realized above priced sigma,0.3003194888178914
+XIU.TO,all,volatility,% realized above TD-implied sigma,0.3961661341853035
+XIU.TO,all,volatility,"corr(realized vol, IRR)",-0.22778540512910594
+XIU.TO,all,volatility,"corr(drift minus decrement, IRR)",0.2828571723043071
+ZUT.TO,all,IRR vs GoC 7y at issue,finished notes,187.0
+ZUT.TO,all,IRR vs GoC 7y at issue,notes with a GoC yield,187.0
+ZUT.TO,all,IRR vs GoC 7y at issue,notes excluded (no GoC yield),0.0
+ZUT.TO,all,IRR vs GoC 7y at issue,mean IRR minus GoC,0.06552286477214808
+ZUT.TO,all,IRR vs GoC 7y at issue,median IRR minus GoC,0.0673354016218833
+ZUT.TO,all,IRR vs GoC 7y at issue,% IRR above GoC,1.0
+ZUT.TO,all,vs holding the ETF over the note's life (biased towards the ETF after early calls),mean hold return,0.14589516026831617
+ZUT.TO,all,vs holding the ETF over the note's life (biased towards the ETF after early calls),median hold return,0.1154625377287692
+ZUT.TO,all,vs holding the ETF over the note's life (biased towards the ETF after early calls),mean IRR minus hold,-0.060395136619162675
+ZUT.TO,all,vs holding the ETF over the note's life (biased towards the ETF after early calls),median IRR minus hold,-0.029702004512577
+ZUT.TO,all,vs holding the ETF over the note's life (biased towards the ETF after early calls),% note beat holding the ETF,0.25668449197860965
+ZUT.TO,2007-2008,IRR vs GoC 7y at issue,finished notes,0.0
+ZUT.TO,2019-2020,IRR vs GoC 7y at issue,finished notes,24.0
+ZUT.TO,2019-2020,IRR vs GoC 7y at issue,notes with a GoC yield,24.0
+ZUT.TO,2019-2020,IRR vs GoC 7y at issue,notes excluded (no GoC yield),0.0
+ZUT.TO,2019-2020,IRR vs GoC 7y at issue,mean IRR minus GoC,0.07515359647945831
+ZUT.TO,2019-2020,IRR vs GoC 7y at issue,median IRR minus GoC,0.07307518111202979
+ZUT.TO,2019-2020,IRR vs GoC 7y at issue,% IRR above GoC,1.0
+ZUT.TO,2019-2020,vs holding the ETF over the note's life (biased towards the ETF after early calls),mean hold return,0.22174147560839075
+ZUT.TO,2019-2020,vs holding the ETF over the note's life (biased towards the ETF after early calls),median hold return,0.22281181951337045
+ZUT.TO,2019-2020,vs holding the ETF over the note's life (biased towards the ETF after early calls),mean IRR minus hold,-0.1358814016289324
+ZUT.TO,2019-2020,vs holding the ETF over the note's life (biased towards the ETF after early calls),median IRR minus hold,-0.136911335915542
+ZUT.TO,2019-2020,vs holding the ETF over the note's life (biased towards the ETF after early calls),% note beat holding the ETF,0.0
+ZUT.TO,all,vs holding the ETF over the same 7 years (note cash flows reinvested at GoC 7y),notes used,118.0
+ZUT.TO,all,vs holding the ETF over the same 7 years (note cash flows reinvested at GoC 7y),mean note return 7y,0.03581910971544629
+ZUT.TO,all,vs holding the ETF over the same 7 years (note cash flows reinvested at GoC 7y),median note return 7y,0.0319732711911705
+ZUT.TO,all,vs holding the ETF over the same 7 years (note cash flows reinvested at GoC 7y),mean hold return 7y,0.08816102871218073
+ZUT.TO,all,vs holding the ETF over the same 7 years (note cash flows reinvested at GoC 7y),median hold return 7y,0.08526627844041795
+ZUT.TO,all,vs holding the ETF over the same 7 years (note cash flows reinvested at GoC 7y),mean note minus hold 7y,-0.05234191899673439
+ZUT.TO,all,vs holding the ETF over the same 7 years (note cash flows reinvested at GoC 7y),median note minus hold 7y,-0.05253121153969735
+ZUT.TO,all,vs holding the ETF over the same 7 years (note cash flows reinvested at GoC 7y),% note beat holding the ETF (7y),0.1016949152542373
+ZUT.TO,2007-2008,vs holding the ETF over the same 7 years (note cash flows reinvested at GoC 7y),notes used,0.0
+ZUT.TO,all,volatility,priced sigma (ZUT 5y historical),0.14183
+ZUT.TO,all,volatility,TD-implied sigma (96.34 at 0bp),0.135551
+ZUT.TO,all,volatility,mean realized vol,0.142072188931414
+ZUT.TO,all,volatility,median realized vol,0.1347282612039657
+ZUT.TO,all,volatility,% realized above priced sigma,0.4117647058823529
+ZUT.TO,all,volatility,% realized above TD-implied sigma,0.4919786096256685
+ZUT.TO,all,volatility,"corr(realized vol, IRR)",-0.03850523714048502
+ZUT.TO,all,volatility,"corr(drift minus decrement, IRR)",0.09084898211620435

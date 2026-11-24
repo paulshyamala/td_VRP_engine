@@ -1,0 +1,61 @@
+proxy,section,item,value,issue_date
+XIU.TO,coverage,first finished issue,,1999-10-25
+XIU.TO,coverage,last finished issue,,2025-10-24
+XIU.TO,coverage,finished notes,313.0,
+XIU.TO,coverage,live notes,12.0,
+XIU.TO,outcomes,called at month 12,0.5047923322683706,
+XIU.TO,outcomes,called within 2 years,0.6964856230031949,
+XIU.TO,outcomes,called at any point,0.9105431309904153,
+XIU.TO,outcomes,matured with full principal,0.07987220447284345,
+XIU.TO,outcomes,capital loss,0.009584664536741214,
+XIU.TO,outcomes,lost money (IRR < 0),0.009584664536741214,
+XIU.TO,outcomes,average coupons paid,22.44408945686901,
+XIU.TO,irr,mean,0.08191024174958661,
+XIU.TO,irr,median,0.08596055653794506,
+XIU.TO,irr,5th percentile,0.05520775719401015,
+XIU.TO,irr,95th percentile,0.08686206657357305,
+XIU.TO,goc,notes with a GoC yield,298.0,
+XIU.TO,goc,notes excluded (no GoC yield),15.0,
+XIU.TO,goc,mean GoC 7y at issue,0.02777083251677853,
+XIU.TO,goc,mean IRR minus GoC,0.05607104353147923,
+XIU.TO,vol,mean realized vol,0.1404870936619159,
+XIU.TO,worst,worst 1 irr,-0.04781391284257885,2000-08-25
+XIU.TO,worst,worst 1 redemption,68.9,2000-08-25
+XIU.TO,worst,worst 2 irr,-0.027067008041819936,2008-05-23
+XIU.TO,worst,worst 2 redemption,73.72,2008-05-23
+XIU.TO,worst,worst 3 irr,-0.009509814436619551,2008-06-25
+XIU.TO,worst,worst 3 redemption,74.51,2008-06-25
+XIU.TO,worst,worst 4 irr,0.00711816659079642,2000-07-25
+XIU.TO,worst,worst 4 redemption,100.0,2000-07-25
+XIU.TO,worst,worst 5 irr,0.015732262618658434,2000-09-25
+XIU.TO,worst,worst 5 redemption,100.0,2000-09-25
+ZUT.TO,coverage,first finished issue,,2010-01-25
+ZUT.TO,coverage,last finished issue,,2025-09-25
+ZUT.TO,coverage,finished notes,187.0,
+ZUT.TO,coverage,live notes,15.0,
+ZUT.TO,outcomes,called at month 12,0.47058823529411764,
+ZUT.TO,outcomes,called within 2 years,0.679144385026738,
+ZUT.TO,outcomes,called at any point,1.0,
+ZUT.TO,outcomes,matured with full principal,0.0,
+ZUT.TO,outcomes,capital loss,0.0,
+ZUT.TO,outcomes,lost money (IRR < 0),0.0,
+ZUT.TO,outcomes,average coupons paid,23.550802139037433,
+ZUT.TO,irr,mean,0.08550002364915348,
+ZUT.TO,irr,median,0.08601508723477112,
+ZUT.TO,irr,5th percentile,0.08138639310311609,
+ZUT.TO,irr,95th percentile,0.08695865490815656,
+ZUT.TO,goc,notes with a GoC yield,187.0,
+ZUT.TO,goc,notes excluded (no GoC yield),0.0,
+ZUT.TO,goc,mean GoC 7y at issue,0.01997715887700535,
+ZUT.TO,goc,mean IRR minus GoC,0.06552286477214812,
+ZUT.TO,vol,mean realized vol,0.14207218893141402,
+ZUT.TO,worst,worst 1 irr,0.06730540802827009,2022-07-25
+ZUT.TO,worst,worst 1 redemption,100.0,2022-07-25
+ZUT.TO,worst,worst 2 irr,0.06862617549002585,2022-05-25
+ZUT.TO,worst,worst 2 redemption,100.0,2022-05-25
+ZUT.TO,worst,worst 3 irr,0.06905878675663851,2022-04-25
+ZUT.TO,worst,worst 3 redemption,100.0,2022-04-25
+ZUT.TO,worst,worst 4 irr,0.0701846646907427,2022-09-23
+ZUT.TO,worst,worst 4 redemption,100.0,2022-09-23
+ZUT.TO,worst,worst 5 irr,0.07587335263979496,2021-09-24
+ZUT.TO,worst,worst 5 redemption,100.0,2021-09-24

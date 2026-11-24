@@ -70,6 +70,11 @@ class Curve:
     def zero_rate(self, t):
         return np.interp(t, self.tenors, self.zero_rates)
 
+    def shifted(self, bp):
+        """A new curve with every zero rate moved by bp basis points (parallel shift)."""
+        return Curve(self.tenors, self.zero_rates + bp / 10000,
+                     f"{self.source}, shifted {bp:+g}bp", self.curve_date)
+
     def discount_factor(self, t, credit_spread=0.0):
         t = np.asarray(t, dtype=float)
         return np.exp(-self.zero_rate(t) * t) * np.exp(-credit_spread * t)

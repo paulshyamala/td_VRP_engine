@@ -1,0 +1,10 @@
+greek,bump,value,se,units
+delta,±0.5% index,0.830220,0.014185,$ per 1% index move
+delta,±1% index,0.828968,0.010287,$ per 1% index move
+delta,±2% index,0.820946,0.007559,$ per 1% index move
+gamma,±1% index,-0.011001,0.019455,$ change in delta (per 1%) per 1% move
+vega,±1 vol point,-1.188912,0.008505,$ per vol point
+vega (seeds 42 / 43),±1 vol point,-1.213654,0.054248,"$ per vol point, independent numbers"
+cs01,±10bp spread,-0.024516,0.000052,$ per 1bp credit spread
+rho,±10bp curve,0.005199,0.000452,$ per 1bp parallel curve shift
+cs01 (formula),-sum(t*PV) x 1bp,-0.024516,,$ per 1bp credit spread

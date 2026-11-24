@@ -125,12 +125,44 @@ def standard_error(values):
     return float(np.std(values, ddof=1) / math.sqrt(len(values)))
 
 
+def simulate_cash_flows(curve, sigma, n_paths=100000, seed=42, batch_size=10000,
+                        terms=NoteTerms(), ar0=AR0, ar_start=None):
+    """Undiscounted cash flows for one sigma, kept by batch, and their payment times.
+
+    The credit spread only changes the discounting, not the paths or the cash
+    flows, so these can be simulated once and discounted at many spreads
+    (discounted_value). Returns (list of (batch_size, n_obs) arrays, t_pay).
+    """
+    if ar_start is None:
+        ar_start = ar0
+    batches = []
+    for obs, _ in simulate_obs_batches(curve, sigma, n_paths, seed, batch_size, terms, ar_start):
+        batches.append(payoff_matrix(obs, ar0, terms)["cash_flows"])
+    return batches, payment_year_fractions()
+
+
+def discounted_value(batches, t_pay, curve, credit_spread):
+    """Fair value and SE of simulated cash flows at one credit spread.
+
+    Discounts batch by batch exactly as price_note does, so the result matches it.
+    """
+    discount = curve.discount_factor(t_pay, credit_spread)
+    values = np.concatenate([flows @ discount for flows in batches])
+    return float(values.mean()), standard_error(values)
+
+
 def price_note(r, sigma, credit_spread=0.0, n_paths=100000, seed=42, batch_size=10000,
-               terms=NoteTerms(), ar0=AR0, curve=None, allow_call=True):
+               terms=NoteTerms(), ar0=AR0, curve=None, allow_call=True, ar_start=None,
+               return_path_values=False):
     """Fair value per $100 and note statistics.
 
     curve: a curve.Curve for the risk-free rates. If None, a flat curve at r.
     allow_call=False prices the note with the auto-call switched off.
+    ar_start: where the simulated AR index starts (default ar0). The coupon,
+        call and barrier levels always come from ar0, the note's fixed initial
+        level: for delta, the index moves but the note's strikes are already set.
+    return_path_values=True also returns the discounted value of every path
+        ("path_values"), so the SE of a bump difference can be taken path by path.
 
     The paths grow at the risk-free forward rates because that is the
     risk-neutral drift: a hedger funds the index at the risk-free rate. TD's
@@ -140,6 +172,8 @@ def price_note(r, sigma, credit_spread=0.0, n_paths=100000, seed=42, batch_size=
     """
     if curve is None:
         curve = Curve.flat(r)
+    if ar_start is None:
+        ar_start = ar0
 
     t_pay = payment_year_fractions()
     discount = curve.discount_factor(t_pay, credit_spread)
@@ -151,9 +185,10 @@ def price_note(r, sigma, credit_spread=0.0, n_paths=100000, seed=42, batch_size=
     below_barrier = []
     redemption = []
     n_floored = 0
-    for obs, floored in simulate_obs_batches(curve, sigma, n_paths, seed, batch_size, terms, ar0):
+    for obs, floored in simulate_obs_batches(curve, sigma, n_paths, seed, batch_size, terms,
+                                             ar_start):
         n_floored += floored
-        result = payoff_matrix(obs, ar0, terms, allow_call)
+        result = payoff_matrix(obs, ar0, terms, allow_call)   # levels off ar0, not ar_start
         values.append(result["cash_flows"] @ discount)
         end_obs.append(result["end_obs"])
         called_early.append(result["called_early"])
@@ -180,7 +215,7 @@ def price_note(r, sigma, credit_spread=0.0, n_paths=100000, seed=42, batch_size=
     else:
         avg_loss_given_loss = 0.0
 
-    return {
+    result = {
         "fair_value": float(values.mean()),
         "se": standard_error(values),
         "n_paths": n,
@@ -195,3 +230,6 @@ def price_note(r, sigma, credit_spread=0.0, n_paths=100000, seed=42, batch_size=
         "expected_life_years": float(t_pay[end_obs - 1].mean()),
         "n_floored": n_floored,
     }
+    if return_path_values:
+        result["path_values"] = values
+    return result

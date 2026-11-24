@@ -130,6 +130,36 @@ Three caveats, none adjusted for:
 
 TD's own estimated value uses an internal funding rate below its market spread (see the quotation below), so 0bp is shown as the lower bound for the spread.
 
+### Sensitivities
+
+Bump-and-reprice at the base case (σ 14.18%, 73bp, GoC curve, 100,000 paths). Each Greek is a central difference of an up and a down reprice using the same random numbers (seed 42), with its standard error taken from the per-path differences ([scripts/greeks.py](scripts/greeks.py), `data/processed/greeks.csv`). Index bumps move only where the index starts; the note's 75% and 105% levels stay fixed off 4,031.74.
+
+| Greek | Bump | Value | SE | Units |
+|---|---|---|---|---|
+| Delta | ±0.5% index | +0.830 | 0.014 | $ per 1% index move |
+| Delta | ±1% index | +0.829 | 0.010 | $ per 1% index move |
+| Delta | ±2% index | +0.821 | 0.008 | $ per 1% index move |
+| Gamma | ±1% index | −0.011 | 0.020 | change in delta per 1% move |
+| Vega | ±1 vol point | −1.189 | 0.008 | $ per vol point |
+| CS01 | ±10bp spread | −0.0245 | 0.0001 | $ per 1bp |
+| Rho | ±10bp curve | +0.0052 | 0.0005 | $ per 1bp |
+
+- **Delta (+0.83):** the note gains when the index rises, because coupons, an early call at par and a full return of principal all become more likely. The value is stable across 0.5%, 1% and 2% bumps.
+- **Gamma (about 0):** not distinguishable from zero at this precision. The digital coupons and the barrier make second differences noisy.
+- **Vega (−1.19):** more volatility lowers the value, because the investor is short the put below 75% and short the digital coupons, both of which become more likely to be lost.
+- **CS01 (−0.0245):** a wider TD spread lowers the present value of every cash flow. It matches the direct formula −V × D × 0.0001 = −93.70 × 2.62 years × 0.0001 = −0.0245, where D is the PV-weighted average payment time.
+- **Rho (+0.0052):** a higher risk-free curve discounts the cash flows more heavily, but it also raises the risk-neutral drift of the index, making calls more likely and breaches less likely. The drift effect is slightly larger.
+
+Using the same random numbers for the up and down reprices matters: vega with independent seeds (42 up, 43 down) has a standard error of 0.054, about six times the 0.008 above.
+
+**Fair value across volatility and credit spread.** Across 10% to 18% volatility and 0 to 125bp, the fair value ranges from 88.64 to 102.02. Near the base, one vol point is worth about $1.15 and 25bp of spread about $0.61. TD's $96.34 is reached only below the dashed line: volatility under 13.6% at 0bp, 12.2% at the 73bp market spread, and 11.2% at 125bp ([scripts/sensitivity_figures.py](scripts/sensitivity_figures.py), `data/processed/heatmap_grid.csv`).
+
+![Fair value heatmap](figures/fv_heatmap.png)
+
+**Decrement drag and where the index starts.** The 200-point decrement is 4.96% a year at the opening level, 1.39 points more than the target index's 3.57% dividend yield. Because it is fixed in points, it grows to 6.61% after a 25% fall and 9.92% after a 50% fall. Even if the index's dividends hold in dollars, so that their yield rises as the index falls, the excess drag grows as 1.39% / (1 − drawdown): 1.85 points at a 25% drawdown and 2.78 at 50%. The decrement never adapts, while dividends can be held, cut or raised. The right panel holds the note's levels fixed and moves only where the index starts. The value falls steeply below 85% of the opening level ($1.8 to $2.1 per 1%), and flattens above 100% ($0.5 to $0.7 per 1%) as an early call at par caps the upside.
+
+![Decrement drag and fair value vs index start](figures/decrement_drag.png)
+
 ### Comparison with TD's US disclosures
 
 TD also issues autocallable notes in the US and files their final pricing supplements (form 424B2) with the SEC. Each one states an estimated value per $1,000. A sample of 24 filings from 2023 to 2026 was collected: 20 linked to indices or ETFs with terms of 3 years or more, and 4 linked to stocks with terms of 2 years or less (see [scripts/edgar_td_notes.py](scripts/edgar_td_notes.py) and `data/processed/td_us_estimated_values.csv`). In the table, fee = (issue price − estimated value) as a % of principal.
@@ -170,6 +200,18 @@ The US sample differs from Series 3686F in several ways, so the comparison is in
 - The US notes are mostly worst-of notes on US equity indices and ETFs, with higher coupons.
 - Their terms are 3 to 5 years, not 7.
 - Most include underwriting discounts of up to $34 per $1,000 in the fee; Series 3686F pays no selling commission (only an independent agent fee of up to 0.15%).
+
+### Historical replay
+
+The note was replayed on real prices: one note per month, issued on the last trading day on or before the 25th, with the AR index rebuilt from the ETF's adjusted closes using the same daily rule and 200-point decrement ([src/replay.py](src/replay.py), [scripts/replay_all.py](scripts/replay_all.py), [scripts/replay_compare.py](scripts/replay_compare.py)). ZUT (utilities) only starts in 2010. XIU (S&P/TSX 60) stands in as a broad index going back to 1999, so the 2000–02 and 2008 crashes are covered.
+
+Of the finished notes (313 XIU, 187 ZUT), 91% and 100% were called, and about half of all notes at month 12. Only three XIU notes lost money (2000-08, 2008-05 and 2008-06 issues); no ZUT note did. Mean IRRs were 8.2% (XIU) and 8.6% (ZUT), against a mean 7-year GoC yield at issue of 2.8% and 2.0%. Over the same 7 years from issue, with the note's cash flows reinvested at the GoC 7-year yield at issue, the note returned a mean 4.2% (XIU) and 3.6% (ZUT) a year, against 7.8% and 8.8% for holding the ETF; the note beat holding in 20% and 10% of notes (226 XIU and 118 ZUT notes with a full 7-year window and a GoC yield). The comparison assumes a called note's cash sits in GoC bonds until year 7, so it is a conservative case for the note: investors who roll into a new note would narrow the gap, but early calls also expose them to reinvestment risk. This replaces a comparison over each note's own life, which set a one-year note against a one-year stock return after an early call and ignored what the investor earned on the cash afterwards.
+
+History beat the risk-neutral pricer (64% called, 29% below 75% at maturity) because the pricer grows the index at the risk-free rate, below the 4.96% decrement, while the ETFs actually grew well above it. Realized volatility averaged 14.1% (XIU) and 14.2% (ZUT), close to the 14.18% priced, so the excess return came from equity growth, not a volatility premium. The 14.18% is itself historical, not market-implied.
+
+Limitations: the 7-year notes overlap, so there are only about 2 (ZUT) and 3–4 (XIU) independent windows. 2010–2025 was a strong period for Canadian utilities. Notes issued after late 2019 count only if already called. ZUT's MER (0.61%) is assumed; adding it back changes the mean IRR by less than 0.01 points.
+
+![Historical replay: IRR vs GoC and holding the ETF](figures/replay_irr.png)
 
 ### Key assumptions and limitations
 
