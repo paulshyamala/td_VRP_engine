@@ -42,6 +42,21 @@ def last_calendar_days(prices, days, end):
     return between(prices, end - pd.Timedelta(days=days), end)
 
 
+def vol_at_issue(prices, issue_date, window=252, min_days=200):
+    """Annualized vol of daily log returns over the `window` trading days before issue_date.
+
+    Uses the closes before issue_date only (what was known at issue). Returns None
+    if fewer than `min_days` daily returns are available. Population stdev (ddof=0),
+    times sqrt(252).
+    """
+    before = prices[prices.index < pd.Timestamp(issue_date)]
+    before = before.iloc[-(window + 1):]
+    log_returns = np.diff(np.log(np.asarray(before, dtype=float)))
+    if len(log_returns) < min_days:
+        return None
+    return float(np.std(log_returns) * math.sqrt(TRADING_DAYS))
+
+
 def vol_to_pricing_date(ticker="ZUT.TO", years=5, pricing_date="2026-09-25"):
     """Annualized vol over the `years` years ending on the pricing date (base_case.BASE_SIGMA)."""
     end = pd.Timestamp(pricing_date)

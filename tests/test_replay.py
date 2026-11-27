@@ -174,3 +174,21 @@ def test_note_return_7y_constant_growth():
     assert result["note_return_7y"] == pytest.approx(expected, abs=1e-12)
     assert result["hold_return_7y"] == pytest.approx(0.20, abs=1e-12)
     assert result["note_minus_hold_7y"] == result["note_return_7y"] - result["hold_return_7y"]
+
+
+def test_vol_at_issue():
+    from vol import vol_at_issue
+    grid = pd.bdate_range("2015-01-01", periods=400)
+    issue = grid[300]
+
+    steady = pd.Series(50.0 * np.exp(0.0004 * np.arange(len(grid))), index=grid)
+    assert vol_at_issue(steady, issue) == pytest.approx(0.0, abs=1e-9)
+
+    # Alternating +1% / -1% log returns: stdev 0.01 a day over the 252 days before issue.
+    steps = np.where(np.arange(len(grid)) % 2 == 0, 0.01, -0.01)
+    steps[0] = 0.0
+    zigzag = pd.Series(50.0 * np.exp(np.cumsum(steps)), index=grid)
+    assert vol_at_issue(zigzag, issue) == pytest.approx(0.01 * np.sqrt(252), abs=1e-6)
+
+    # Fewer than 200 days of history: blank.
+    assert vol_at_issue(zigzag, grid[150]) is None
