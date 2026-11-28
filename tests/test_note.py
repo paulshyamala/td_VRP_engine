@@ -137,7 +137,7 @@ TD_TOTALS = {          # name: (total for 1,000 notes, coupons paid, end obs)
 
 def load_td_paths():
     paths = {name: [] for name in TD_TOTALS}
-    with open(ROOT / "td_example_paths.csv") as f:
+    with open(ROOT / "tests" / "fixtures" / "td_example_paths.csv") as f:
         for row in csv.DictReader(f):
             for name in paths:
                 if row[name]:

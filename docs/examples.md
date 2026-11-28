@@ -2,7 +2,7 @@
 
 All four of TD's examples were recomputed from their closing levels alone, using the rules in [terms.md](terms.md). **Every coupon count and payment matches TD to the cent, and every annual return matches to 2 decimals.**
 
-Row-by-row expected values (for checking the Excel sheet) are in [test\_cases/](test_cases/): `example1.csv` … `example4.csv`.
+Row-by-row expected values (for checking the Excel sheet) are in [tests/fixtures/test\_cases/](../tests/fixtures/test_cases/): `example1.csv` … `example4.csv`.
 
 ## Fixed inputs (same in every example)
 

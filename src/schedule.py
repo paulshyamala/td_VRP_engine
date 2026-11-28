@@ -10,7 +10,7 @@ STRIKE_DATE = "2026-09-25"       # initial valuation date
 FINAL_DATE = "2033-09-26"        # final valuation date
 
 # TD investor summary, p.2, "Valuation Dates" (84 dates). They are not
-# listed in rules.md or terms.md.
+# listed in rules.md or docs/terms.md.
 TD_VALUATION_DATES = [
     "2026-10-21", "2026-11-23", "2026-12-21", "2027-01-21", "2027-02-22", "2027-03-22",
     "2027-04-21", "2027-05-21", "2027-06-21", "2027-07-21", "2027-08-23", "2027-09-21",

@@ -1,4 +1,4 @@
-"""Check td_example_paths.csv against TD's example tables, row by row.
+"""Check tests/fixtures/td_example_paths.csv against TD's example tables, row by row.
 
 Reads the four example tables straight from the investor summary PDF and
 compares every closing level with the CSV. Matching totals is not enough:
@@ -20,7 +20,7 @@ from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parent.parent
 PDF = ROOT / "TDN7464 TD PAR Cdn Utils 200 AR Index Autocallable Cpn s3686F_IS.pdf"
-CSV = ROOT / "td_example_paths.csv"
+CSV = ROOT / "tests" / "fixtures" / "td_example_paths.csv"
 
 I0 = 4198.56                          # opening level used in TD's examples
 PAGES = {1: 5, 2: 7, 3: 9, 4: 10}     # example number -> PDF page (1-indexed)

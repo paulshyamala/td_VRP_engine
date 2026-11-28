@@ -241,13 +241,13 @@ Python 3.12. Install the dependencies with `pip install -r requirements.txt`, th
 src/            model code: note payoff, schedule, AR index, GBM paths, GoC curve, pricer,
                 decomposition, Greeks, implied volatility, data download, historical replay
 scripts/        analyses that write data/processed/ and figures/
-tests/          pytest suite
+tests/          pytest suite; tests/fixtures/ holds TD's example paths
 data/raw/       downloaded prices, yields and curves (not tracked; recreated on first run)
 data/processed/ saved results as CSV
 figures/        figures used in the README, this file and the memo
-docs/           memo.md / memo.pdf, the pandoc header and filter, index facts, this file
-rules.md        the note's rules in plain English; terms.md and examples.md hold TD's terms
-                and worked examples, td_example_paths.csv and test_cases/ the example paths
+docs/           memo.md / memo.pdf, the pandoc header and filter, index facts, terms,
+                worked examples and this file
+rules.md        the note's rules in plain English
 ```
 
 `scripts/sheet_sim.py`, `check_paths.py`, `decrement_check.py`, `plot_sample_paths.py` and `price_flat.py` are the first checks of the payoff rules and the flat-rate pricer (σ 15.2%, flat 3% curve). They are kept as records and are not needed for the results above.

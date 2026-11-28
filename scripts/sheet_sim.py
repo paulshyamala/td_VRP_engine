@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CSV = ROOT / "td_example_paths.csv"
+CSV = ROOT / "tests" / "fixtures" / "td_example_paths.csv"
 
 # path -> (total coupons, total redemption, grand total, coupons paid, call month)
 EXPECTED = {
