@@ -213,6 +213,10 @@ Limitations: the 7-year notes overlap, so there are only about 2 (ZUT) and 3–4
 
 ![Historical replay: IRR vs GoC and holding the ETF](figures/replay_irr.png)
 
+**Interactive dashboard:** [Tableau Public](https://public.tableau.com/app/profile/paul.shyamala/viz/TDAutocallableHistoricalReplay/Dashboard1)
+
+Filter by XIU or ZUT to see IRR against the GoC yield by issue date, the outcome mix by issue year, and IRR against volatility in the year before issue. Built from data/processed/tableau_replay.csv.
+
 ### Key assumptions and limitations
 
 - **Volatility** is the largest single input. The base case uses ZUT's 5-year volatility (14.18%); the ZUT and XUT ETFs stand in for the index, and no implied volatility for the index itself was available in the sources used. The index's own volatility was 17.79% since 2019 but only 10.55% over the last 360 days (Solactive factsheet). Over 2019–2026, an AR index rebuilt from ZUT ended within about 4% of the real one; one rebuilt from XUT ended 14% below.
