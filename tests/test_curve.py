@@ -65,7 +65,7 @@ def test_bootstrap_reprices_benchmarks_at_par():
         assert price == pytest.approx(100.0, abs=1e-6)
 
 
-def test_flat_curve_reproduces_day8_prices():
+def test_flat_curve_reproduces_flat_rate_prices():
     flat = Curve.flat(0.03)
     at_0bp = price_note(None, 0.152, credit_spread=0.0, curve=flat)
     at_75bp = price_note(None, 0.152, credit_spread=0.0075, curve=flat)

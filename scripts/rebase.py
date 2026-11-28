@@ -9,7 +9,7 @@ paths. Only the new runs are done here; earlier rows in the CSVs are kept.
    earlier 15.2% / 75bp cases are relabelled "earlier_...")
 3. Implied sigma for TD's 96.34 at BASE_SPREAD -> implied_sigma.csv
 4. Note statistics and the sequential gap to TD -> rebase_summary.csv
-5. Fee waterfall for the new base -> figures/fee_waterfall.png
+5. Fee waterfall for the new base -> figures/fig1_fee_waterfall.png
 
 Run from the repo root:
     python3 scripts/rebase.py
@@ -152,7 +152,7 @@ def main():
     plot_waterfall(base, BASE_SIGMA, BASE_SPREAD_BP, waterfall_title(BASE_SIGMA, BASE_SPREAD_BP))
 
     print(f"\nsaved {GRID_CSV.name}, {DECOMP_CSV.name}, {IMPLIED_CSV.name}, {SUMMARY_OUT.name}, "
-          f"figures/fee_waterfall.png")
+          f"figures/fig1_fee_waterfall.png")
     print(f"total runtime {time.perf_counter() - start:.0f}s")
 
 

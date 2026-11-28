@@ -10,7 +10,7 @@
 
 The investor lends TD \$100 for up to 7 years, earning \$0.70 a month while the index is at or above 75% of its opening level. Coupons have no memory: a missed month is never paid later. From month 12, a close at or above 105% calls the note at \$100. If the note is never called and the index ends below 75%, principal falls one-for-one with it. The index deducts 200 points a year. In option terms, the note is a TD bond plus contingent coupons, minus a crash put the investor has sold, with an autocall. At the base case the bond floor is worth \$72.93, the coupons \$39.27, the short put −\$14.43 and the autocall −\$4.07 (Exhibit 1).
 
-![Exhibit 1](../figures/fee_waterfall.png)
+![Exhibit 1](../figures/fig1_fee_waterfall.png)
 
 *Exhibit 1. Where the \$100 goes at the base case (volatility 14.18%, spread 73bp).*
 
@@ -37,7 +37,7 @@ The ETF comparison points the other way. Over the same 7 years from issue, with 
 
 Realized volatility averaged 14.05% (XIU) and 14.21% (ZUT), close to the 14.18% priced, so the excess over GoC came from equity growth, not a volatility premium. The risk-neutral model expected 28.7% of notes to end below the 75% barrier; history showed 1.0% (XIU) and 0% (ZUT). The model grows the index at the risk-free rate, below the decrement; real markets grew faster, so most notes were called before they came near the barrier (Exhibit 2, and the [interactive dashboard on Tableau Public](https://public.tableau.com/app/profile/paul.shyamala/viz/TDAutocallableHistoricalReplay/Dashboard1)).
 
-![Exhibit 2](../figures/replay_irr.png)
+![Exhibit 2](../figures/fig5_replay_irr.png)
 
 *Exhibit 2. Replayed note IRR by proxy, against GoC and 7-year note and ETF returns.*
 

@@ -1,8 +1,8 @@
-"""Day 3 payoff sheet, column for column, in Python.
+"""The Excel payoff sheet, column for column, in Python.
 
 Mirrors the Excel formulas exactly (D alive, E coupon, F called,
 G redemption) and checks six paths against EXPECTED: TD's four examples
-plus two tests of our own. On Day 4, note.py must reproduce the same table.
+plus two tests of our own. tests/test_note.py checks note.py against the same paths.
 
 No dependencies. Run from the repo root:
     python3 scripts/sheet_sim.py

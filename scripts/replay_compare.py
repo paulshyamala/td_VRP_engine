@@ -5,7 +5,7 @@ implied-volatility results; nothing is re-simulated or re-replayed.
 
 Run from the repo root:
     python3 scripts/replay_compare.py
-Writes data/processed/replay_compare.csv and figures/replay_irr.png (Figure 5).
+Writes data/processed/replay_compare.csv and figures/fig5_replay_irr.png (Figure 5).
 """
 import sys
 from pathlib import Path
@@ -28,7 +28,7 @@ PROCESSED = ROOT / "data" / "processed"
 RESULTS_CSV = PROCESSED / "replay_results.csv"
 IMPLIED_CSV = PROCESSED / "implied_sigma.csv"
 OUT = PROCESSED / "replay_compare.csv"
-FIG_OUT = ROOT / "figures" / "replay_irr.png"
+FIG_OUT = ROOT / "figures" / "fig5_replay_irr.png"
 
 PROXIES = {"XIU.TO": "XIU (broad index)", "ZUT.TO": "ZUT (utilities)"}
 PERIODS = {"all": None, "2007-2008": (2007, 2008), "2019-2020": (2019, 2020)}

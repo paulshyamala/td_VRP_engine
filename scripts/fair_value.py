@@ -12,7 +12,7 @@ Everything: GoC zero curve for 2026-09-25, seed 42, 100,000 paths.
 Run from the repo root:
     python3 scripts/fair_value.py
 Saves data/processed/fair_value_grid.csv, data/processed/decomposition.csv,
-data/processed/implied_sigma.csv and figures/fee_waterfall.png.
+data/processed/implied_sigma.csv and figures/fig1_fee_waterfall.png.
 """
 import sys
 import time
@@ -35,7 +35,7 @@ from pricer import price_note  # noqa: E402
 GRID_OUT = ROOT / "data" / "processed" / "fair_value_grid.csv"
 DECOMP_OUT = ROOT / "data" / "processed" / "decomposition.csv"
 IMPLIED_OUT = ROOT / "data" / "processed" / "implied_sigma.csv"
-FIG_OUT = ROOT / "figures" / "fee_waterfall.png"
+FIG_OUT = ROOT / "figures" / "fig1_fee_waterfall.png"
 
 N_PATHS = 100000
 SEED = 42

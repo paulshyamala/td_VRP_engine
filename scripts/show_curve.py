@@ -28,7 +28,7 @@ SPREADS_BP = [0, 50, 75, 100]
 SIGMA = 0.152
 N_PATHS = 100000
 SEED = 42
-DAY8_FLAT_75BP = 91.98
+FLAT_3PCT_75BP = 91.98
 
 BLUE = "#2a78d6"
 GREY = "#52514e"
@@ -77,7 +77,7 @@ def main():
     print(f"\nPreview price: sigma {SIGMA:.1%}, {N_PATHS:,} paths, seed {SEED}, GoC curve + 75bp")
     print(f"  fair value {result['fair_value']:.2f} +/- {result['se']:.2f}, "
           f"fee {100 - result['fair_value']:.2f}  ({seconds:.1f}s)")
-    print(f"  Day 8, flat 3% + 75bp: {DAY8_FLAT_75BP:.2f}")
+    print(f"  flat 3% curve + 75bp (scripts/price_flat.py): {FLAT_3PCT_75BP:.2f}")
     print(f"  called early {result['pct_called_early']:.1%}, "
           f"below 75% at maturity {result['pct_below_barrier']:.1%}")
 

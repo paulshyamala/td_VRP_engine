@@ -44,7 +44,7 @@ def test_matches_note_on_random_paths():
     check_against_note(obs, 100.0)
 
 
-def test_matches_note_on_day4_scenarios():
+def test_matches_note_on_hand_built_scenarios():
     obs = np.array([
         [108.0] * N,                                   # called at month 12
         [90.0] * N,                                    # sideways

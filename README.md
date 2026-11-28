@@ -1,229 +1,136 @@
-# TD Canada Utilities 200 AR Autocallable Coupon Notes (Series 3686F): Pricing Engine
+# TD Autocallable Note: Pricing Engine and Historical Replay
 
-This project prices TD's Canada Utilities 200 AR Index-Linked Autocallable Coupon Notes, Series 3686F (Fundserv TDN7464). It simulates the Solactive Canada Utilities 200 AR Index with Monte Carlo and applies the note's coupon, auto-call and barrier rules to each simulated path to estimate the note's fair value. It then breaks the $100 issue price into its components (the bond-like part, the coupon stream, the auto-call and the downside put). It also replays the rules on historical index data to show how past notes would have paid out. The note's rules are written out in plain English in [rules.md](rules.md).
+A Monte Carlo pricer for TD's Canada Utilities 200 AR Index-Linked Autocallable Coupon Notes, Series 3686F (Fundserv TDN7464). It values the note on market inputs, explains the gap to TD's estimated value, and replays the note on 27 years of real prices.
 
-## Sources
+## Key results
 
-The source documents are not stored in this repo.
+- **\$93.70 fair value** per \$100 against TD's estimate of \$96.34: a fee of 6.30% vs the 3.66% TD's figure implies.
+- **\$2.64 gap:** 69% comes from TD's funding rate (discounting below its market spread) and 31% from volatility; TD's value needs volatility below 13.56% even at a 0bp spread.
+- **4.96% a year decrement:** the fixed 200 points grow to 6.61% of the index after a 25% fall.
+- **500 finished monthly issues since 1999:** 3 capital losses, all XIU issues from 2000 and 2008; mean IRR about 8.2% to 8.6% against a 2.0% to 2.8% GoC yield at issue.
+- **4.2% / 3.6% a year over 7 years** (XIU / ZUT, called cash reinvested at GoC) against 7.8% / 8.8% for holding the ETF: the note beat holding in 20% / 10% of cases, and in 79% of the 2007–08 issues.
 
-- TD investor summary, Series 3686F (dated Sept 15, 2026): https://notes.tdsecurities.com/api/v1/notes/file/17398/investor_summary/EN
-- TD pricing supplement, Series 3686F (dated Sept 15, 2026)
-- Solactive Canada Utilities 200 AR Index guideline, Version 1, Dec 2, 2025: https://www.solactive.com/downloads/Guideline-Solactive-Canada-Utilities-200-AR-Index.pdf
-- Solactive Canada Utilities 200 AR Index factsheet (ISIN DE000SL0SCB0), as of 19-Nov-2026. The figures used are in [docs/index_facts.md](docs/index_facts.md).
-- Opening level: closing level on Sept 25, 2026, published on https://notes.tdsecurities.com
-- TD's US autocallable note disclosures and USD senior bond term sheets: SEC EDGAR, The Toronto-Dominion Bank (CIK 947263), forms 424B2 and FWP
-- Corporate bond spread cross-check: FRED series BAMLC0A3CA and BAMLC0A2CAA (ICE BofA US Corporate A and AA option-adjusted spreads)
+**[Memo (PDF)](docs/memo.pdf)** · **[Tableau dashboard](https://public.tableau.com/app/profile/paul.shyamala/viz/TDAutocallableHistoricalReplay/Dashboard1)** · **[Full methodology](docs/methodology.md)**
 
-## Results so far
+## Contents
 
-### Summary
+- [Objective](#objective)
+- [Data](#data)
+- [Method](#method)
+- [Results](#results)
+- [Conclusions](#conclusions)
+- [Limitations](#limitations)
+- [How to run](#how-to-run)
+- [License](#license)
 
-Series 3686F is a 7-year note issued at $100 on Sept 25, 2026. It pays $0.70 a month (8.4% a year) whenever the Solactive Canada Utilities 200 AR Index closes at or above 75% of its opening level of 4,031.74. From month 12 it is called at $100 if the index closes at or above 105%. If it is never called and the index ends below 75%, the investor takes the index's full loss on the principal. The index is a total-return utilities index minus 200 index points a year, about 5% of its opening level. TD states an estimated value of $96.34, which leaves 3.66% of the issue price for fees, hedging costs and profit. The question here is what the note is worth on market inputs, and why that differs from TD's figure.
+## Objective
 
-### Headline
+Value Series 3686F, a 7-year autocallable note on a utilities index with a fixed 200-point annual decrement, using market inputs; explain why the result differs from TD's estimated value; and test how notes like it would have paid out on real prices since 1999.
 
-- **TD's method reproduced:** TD values its notes at an internal funding rate below its market credit spread. Discounting at the Government of Canada curve with no spread (the lower bound for that rate), a volatility of about **13.6%** reproduces TD's estimated value of **$96.34**.
-- **Fair value at the base case:** with ZUT's 5-year volatility (14.2%) and TD's market credit spread (73bp), the note is worth **$93.70**, a fee of **6.30%** of the issue price (about 0.90% a year).
-- **The $2.64 gap to TD:** about **69%** comes from discounting at TD's market spread instead of a funding rate below it, and about **31%** from the volatility assumption (sequential split: spread first, then volatility).
+## Data
 
-### Method
+All inputs are public; the source documents themselves are not stored in this repo.
 
-- Rules taken directly from TD's investor summary and pricing supplement, written out in [rules.md](rules.md). The code reproduces TD's four worked examples to the cent.
-- Daily total-return index paths from geometric Brownian motion, on a weekday grid from the strike date to the final valuation date. Base-case volatility: 14.2%, the 5-year historical volatility of the ZUT ETF to the pricing date.
-- The 200-point annual decrement applied each day, using Solactive's formula (Act/360, level rounded to 2 decimals) to turn total-return paths into the AR index.
-- Risk-neutral drift and discounting from the Bank of Canada zero-coupon curve for Sept 25, 2026.
-- TD's credit risk applied as a spread on discounting only; it does not change how the index moves. Base case: 73bp, TD's own 7-year senior bond spread around the pricing date.
-- 100,000-path Monte Carlo (seed 42), checked against Black-Scholes on European puts.
+| Source | What it gives |
+|---|---|
+| [TD investor summary](https://notes.tdsecurities.com/api/v1/notes/file/17398/investor_summary/EN) and pricing supplement (Sept 15, 2026) | Note terms, valuation and coupon dates, TD's \$96.34 estimated value |
+| [Solactive index guideline](https://www.solactive.com/downloads/Guideline-Solactive-Canada-Utilities-200-AR-Index.pdf) and factsheet ([figures used](docs/index_facts.md)) | Index formula, decrement, index volatility; opening level 4,031.74 from https://notes.tdsecurities.com |
+| Bank of Canada zero-coupon curve and Valet API | GoC zero curve for Sept 25, 2026; GoC 7-year benchmark yields |
+| Yahoo Finance (yfinance) | Adjusted closes for ZUT, XIU and XUT |
+| SEC EDGAR, The Toronto-Dominion Bank (CIK 947263), forms 424B2 and FWP | TD's USD senior bond spreads; estimated values on its US autocallable notes |
+| FRED series BAMLC0A3CA and BAMLC0A2CAA | ICE BofA US Corporate A and AA spreads, as a cross-check |
 
-### Validation
+## Method
 
-- **Black-Scholes:** with 100,000 daily-step paths (S0 = 100, r = 3%, σ = 15.2%, T = 7 years), the Monte Carlo put prices are within 0.9 standard errors of the exact values: 1.619 vs 1.606 at K = 75, and 6.877 vs 6.845 at K = 100.
-- **Convergence:** the RMS error falls like 1/√N (fitted slope −0.51).
+1. **Rules:** TD's terms written out in [rules.md](rules.md); the payoff code reproduces TD's four worked examples to the cent.
+2. **Index:** total-return paths turned into the AR index with Solactive's formula (200 points a year, Act/360, rounded daily).
+3. **Paths:** daily geometric Brownian motion, validated against Black-Scholes (within 0.9 standard errors).
+4. **Discounting:** GoC zero curve, plus TD's credit spread on discounting only.
+5. **Fair value:** bond floor + contingent coupons − short put + auto-call, all on the same paths.
+6. **Sensitivities:** bump-and-reprice Greeks with common random numbers, a volatility × spread grid, and the volatility that matches \$96.34.
+7. **Replay:** one note per month on XIU (from 1999) and ZUT (from 2010) adjusted closes, with IRR against the GoC 7-year yield at issue.
+8. **ETF comparison:** the note's 7-year return, with called cash reinvested at GoC, against holding the ETF.
 
-  ![Convergence](figures/fig2_convergence.png)
+```mermaid
+flowchart LR
+    A[TD documents<br/>rules.md] --> B[Payoff code]
+    C[GBM paths<br/>+ 200-point decrement] --> D[Monte Carlo pricer]
+    B --> D
+    E[GoC curve<br/>+ TD spread] --> D
+    D --> F[Fair value, decomposition,<br/>Greeks, implied vol]
+    G[ETF prices<br/>XIU, ZUT] --> H[Historical replay]
+    B --> H
+    H --> I[IRR vs GoC<br/>7-year return vs ETF]
+```
 
-- **Flat-curve regression:** pricing on a flat 3% curve reproduces the earlier flat-rate prices (93.79 at 0bp, 91.98 at 75bp).
-- **Payoff rules:** the payoff code reproduces TD's four worked examples (totals, coupon counts and end dates), and the vectorized pricer matches the reference payoff on 1,000 random paths.
-- **Risk-neutral check:** on the curve, the mean simulated index level at every valuation date equals the forward level within 3 standard errors.
+| Input | Base case | Why |
+|---|---|---|
+| Volatility | 14.18% | ZUT's 5-year history to the pricing date; covers the 2022 rate shock |
+| Credit spread | 73bp | TD's USD senior bonds, interpolated to 7 years |
+| Discount curve | GoC zero curve, Sept 25, 2026 | The note's pricing date |
+| Simulation | 100,000 paths, seed 42 | Standard errors about \$0.08 |
+| Decrement | 200 points a year, Act/360 | Solactive's index formula |
 
-The zero curve used:
+## Results
 
-![GoC zero curve](figures/zero_curve.png)
+### Fair value and fee
 
-### Results
+At the base case the note is worth \$93.70, a fee of 6.30% of the issue price (about 0.90% a year). The bond floor is worth \$72.93, the coupons \$39.27, the short put −\$14.43 and the auto-call −\$4.07. The auto-call costs the holder money: the coupons lost after a call are worth more than getting the principal back early plus the losses the call avoids. A lower credit spread raises the value, but even at 0bp it stays below TD's \$96.34; matching it needs volatility of 13.56% at 0bp or 12.14% at the 73bp market spread.
 
-**Base case:** volatility 14.18% (ZUT's 5 years to the pricing date) and a 73bp credit spread (TD's market spread). GoC zero curve for Sept 25, 2026, 100,000 paths, seed 42. Standard errors are about 0.08.
-
-**Fair value per $100 at the base volatility (14.18%)**
-
-| Credit spread | 0bp | 50bp | **73bp (market)** | 75bp | 100bp |
-|---|---|---|---|---|---|
-| Fair value | 95.52 | 94.27 | **93.70** | 93.65 | 93.04 |
-| Fee | 4.48 | 5.73 | **6.30** | 6.35 | 6.96 |
-
-**Stress cases at 73bp:** σ 15.2% (ZUT's full history) gives 92.55 (fee 7.45); σ 17.8% (the index's own volatility since 2019) gives 89.92 (fee 10.08).
-
-**Sensitivity grid** (fair value; earlier runs, kept for reference)
-
-| Credit spread | σ 10.5% | σ 12.0% | σ 15.2% | σ 17.8% |
+| Credit spread | 0bp | 50bp | **73bp (market)** | 100bp |
 |---|---|---|---|---|
-| 0bp | 101.07 | 98.57 | 94.29 | 91.51 |
-| 50bp | 99.56 | 97.18 | 93.09 | 90.42 |
-| 75bp | 98.82 | 96.50 | 92.50 | 89.88 |
-| 100bp | 98.09 | 95.82 | 91.92 | 89.34 |
+| Fair value | 95.52 | 94.27 | **93.70** | 93.04 |
+| Fee | 4.48 | 5.73 | **6.30** | 6.96 |
 
-**Volatility that reproduces TD's $96.34**
-
-| Credit spread | 0bp | 50bp | 73bp (market) | 75bp | 100bp |
-|---|---|---|---|---|---|
-| Implied σ | 13.56% | 12.59% | 12.14% | 12.11% | 11.63% |
-
-**Decomposition** ($ per $100; all pieces are computed on the same paths)
-
-| Piece | Base (σ 14.18%, 73bp) | Stress, earlier run (σ 15.2%, 75bp) | TD-matching (σ 12.11%, 75bp) |
-|---|---|---|---|
-| Bond floor ($100 at maturity, discounted) | 72.93 | 72.82 | 72.82 |
-| + Coupons, if the note could not be called | 39.27 | 38.42 | 41.09 |
-| − Short put (loss below 75% at maturity) | 14.43 | 15.42 | 12.26 |
-| = Value without the auto-call | 97.77 | 95.82 | 101.65 |
-| Lost coupons after a call | −21.30 | −21.33 | −20.95 |
-| Principal returned early | +13.07 | +13.32 | +12.57 |
-| Losses avoided by being called | +4.16 | +4.68 | +3.07 |
-| + Auto-call (sum of the three) | −4.07 | −3.32 | −5.31 |
-| **= Fair value** | **93.70** | **92.50** | **96.34** |
-| Fee | 6.30 | 7.50 | 3.66 |
-
-The auto-call costs the holder money: the coupons lost after a call are worth more than getting the principal back early plus the losses the call avoids.
-
-![Fee waterfall](figures/fee_waterfall.png)
-
-**Note statistics** (base case)
-
-- Called early: 64.3%, including 28.8% at the first call date (month 12).
-- Coupons paid: 27.7 on average, which is 64% of the coupons scheduled before the note ends.
-- Ends below 75% at maturity: 28.7%, with an average loss of $49 per $100 on those paths.
-- Expected life: 3.6 years.
-
-#### Volatility choice
-
-The base case uses ZUT's volatility over the 5 years ending on the pricing date (Sept 25, 2021 to Sept 25, 2026; 14.18%, daily log returns, √252). Five years covers a full cycle, including the 2022 rate shock that hit rate-sensitive utility stocks. The full-history volatility (15.2%) and the index's own volatility since 2019 (17.8%, which includes the 2020 crash) are kept as stress cases. A lognormal model understates sudden jumps whatever volatility is used, so crash risk is handled through the stress cases and the planned historical replay, not by raising the base volatility.
-
-On the Solactive factsheet's own windows (30 days to since inception, ending 2026-11-19), the index's volatility is 0.89 to 0.98 of that of an AR index rebuilt from ZUT (typically about 7% lower). ZUT therefore likely overstates the index's volatility slightly, and the base-case fee is, if anything, conservative: at a 7% lower volatility (about 13.2%) the fee would be roughly $1.2 lower. Daily index history was not used because Solactive's terms restrict storing its data.
-
-#### Credit spread
-
-The 73bp spread comes from TD's own US-dollar fixed-rate senior bonds, which state their re-offer spread over US Treasuries in their pricing term sheets on SEC EDGAR ([scripts/td_spread.py](scripts/td_spread.py), `data/processed/td_credit_spread.csv`). Four such bonds were priced between June and November 2026:
-
-| Trade date | Term | Coupon | Spread over Treasuries | Used |
-|---|---|---|---|---|
-| 2026-07-21 | 3.0y | 4.847% | +55bp | |
-| 2026-09-21 | 2.0y | 5.198% | +45bp | |
-| 2026-09-21 | 5.0y | 5.473% | +65bp | yes ([term sheet](https://www.sec.gov/Archives/edgar/data/947263/000119312526397038/d165159dfwp.htm)) |
-| 2026-09-21 | 10.0y | 5.801% | +85bp | yes ([term sheet](https://www.sec.gov/Archives/edgar/data/947263/000119312526397041/d177977dfwp.htm)) |
-
-Interpolating linearly between the 5-year and 10-year bonds of Sept 21, 2026 (four days before the note's pricing date) to the note's 7.03 years gives 73bp. As a cross-check, the ICE BofA US Corporate option-adjusted spreads on Sept 25, 2026 were 69bp for A-rated and 59bp for AA-rated bonds (FRED series BAMLC0A3CA and BAMLC0A2CAA). TD's senior bonds are rated A- (S&P) and A2 (Moody's) in the term sheets, so the A-rated index is the closer comparison; 73bp is close to it.
-
-Three caveats, none adjusted for:
-1. USD spreads over US Treasuries stand in for TD's CAD spread over Government of Canada bonds.
-2. New-issue spreads include a small new-issue premium over where the bonds later trade.
-3. All four bonds are bail-inable. Canadian bail-in rules exclude structured notes such as Series 3686F from bail-in conversion, so the spread that fits this note is slightly lower.
-
-TD's own estimated value uses an internal funding rate below its market spread (see the quotation below), so 0bp is shown as the lower bound for the spread.
+![Fee waterfall](figures/fig1_fee_waterfall.png)
 
 ### Sensitivities
 
-Bump-and-reprice at the base case (σ 14.18%, 73bp, GoC curve, 100,000 paths). Each Greek is a central difference of an up and a down reprice using the same random numbers (seed 42), with its standard error taken from the per-path differences ([scripts/greeks.py](scripts/greeks.py), `data/processed/greeks.csv`). Index bumps move only where the index starts; the note's 75% and 105% levels stay fixed off 4,031.74.
+- **Vega −1.19:** each extra volatility point costs \$1.19, because the investor is short the put and the contingent coupons.
+- **CS01 −0.0245:** each basis point of TD spread costs about 2.5 cents.
+- **Delta +0.83:** the note gains about \$0.83 per 1% rise in the index.
 
-| Greek | Bump | Value | SE | Units |
-|---|---|---|---|---|
-| Delta | ±0.5% index | +0.830 | 0.014 | $ per 1% index move |
-| Delta | ±1% index | +0.829 | 0.010 | $ per 1% index move |
-| Delta | ±2% index | +0.821 | 0.008 | $ per 1% index move |
-| Gamma | ±1% index | −0.011 | 0.020 | change in delta per 1% move |
-| Vega | ±1 vol point | −1.189 | 0.008 | $ per vol point |
-| CS01 | ±10bp spread | −0.0245 | 0.0001 | $ per 1bp |
-| Rho | ±10bp curve | +0.0052 | 0.0005 | $ per 1bp |
+Across 10% to 18% volatility and 0 to 125bp, the value ranges from \$88.64 to \$102.02. TD's \$96.34 is reached only below the dashed line: volatility under 13.6% at 0bp, 12.2% at 73bp and 11.2% at 125bp. The decrement adds a drag that grows as the index falls: 4.96% a year at the opening level, 1.39 points above the target index's 3.57% dividend yield, and 6.61% after a 25% fall ([decrement chart](figures/fig4_decrement_drag.png)).
 
-- **Delta (+0.83):** the note gains when the index rises, because coupons, an early call at par and a full return of principal all become more likely. The value is stable across 0.5%, 1% and 2% bumps.
-- **Gamma (about 0):** not distinguishable from zero at this precision. The digital coupons and the barrier make second differences noisy.
-- **Vega (−1.19):** more volatility lowers the value, because the investor is short the put below 75% and short the digital coupons, both of which become more likely to be lost.
-- **CS01 (−0.0245):** a wider TD spread lowers the present value of every cash flow. It matches the direct formula −V × D × 0.0001 = −93.70 × 2.62 years × 0.0001 = −0.0245, where D is the PV-weighted average payment time.
-- **Rho (+0.0052):** a higher risk-free curve discounts the cash flows more heavily, but it also raises the risk-neutral drift of the index, making calls more likely and breaches less likely. The drift effect is slightly larger.
-
-Using the same random numbers for the up and down reprices matters: vega with independent seeds (42 up, 43 down) has a standard error of 0.054, about six times the 0.008 above.
-
-**Fair value across volatility and credit spread.** Across 10% to 18% volatility and 0 to 125bp, the fair value ranges from 88.64 to 102.02. Near the base, one vol point is worth about $1.15 and 25bp of spread about $0.61. TD's $96.34 is reached only below the dashed line: volatility under 13.6% at 0bp, 12.2% at the 73bp market spread, and 11.2% at 125bp ([scripts/sensitivity_figures.py](scripts/sensitivity_figures.py), `data/processed/heatmap_grid.csv`).
-
-![Fair value heatmap](figures/fv_heatmap.png)
-
-**Decrement drag and where the index starts.** The 200-point decrement is 4.96% a year at the opening level, 1.39 points more than the target index's 3.57% dividend yield. Because it is fixed in points, it grows to 6.61% after a 25% fall and 9.92% after a 50% fall. Even if the index's dividends hold in dollars, so that their yield rises as the index falls, the excess drag grows as 1.39% / (1 − drawdown): 1.85 points at a 25% drawdown and 2.78 at 50%. The decrement never adapts, while dividends can be held, cut or raised. The right panel holds the note's levels fixed and moves only where the index starts. The value falls steeply below 85% of the opening level ($1.8 to $2.1 per 1%), and flattens above 100% ($0.5 to $0.7 per 1%) as an early call at par caps the upside.
-
-![Decrement drag and fair value vs index start](figures/decrement_drag.png)
-
-### Comparison with TD's US disclosures
-
-TD also issues autocallable notes in the US and files their final pricing supplements (form 424B2) with the SEC. Each one states an estimated value per $1,000. A sample of 24 filings from 2023 to 2026 was collected: 20 linked to indices or ETFs with terms of 3 years or more, and 4 linked to stocks with terms of 2 years or less (see [scripts/edgar_td_notes.py](scripts/edgar_td_notes.py) and `data/processed/td_us_estimated_values.csv`). In the table, fee = (issue price − estimated value) as a % of principal.
-
-| Group | n | Median fee | Range | Median fee per year | Range per year |
-|---|---|---|---|---|---|
-| All | 24 | 2.23% | 0.70–7.72% | 0.71% | 0.31–3.84% |
-| Index/ETF | 20 | 2.16% | 0.94–6.31% | 0.56% | 0.31–1.97% |
-| Term ≥ 5 years | 2 | 4.61% | 3.56–5.66% | 0.92% | 0.71–1.13% |
-| Series 3686F, TD's estimate | 1 | 3.66% | | 0.52% | |
-| Series 3686F, this model (base case) | 1 | 6.30% | | 0.90% | |
-| Series 3686F, stress (σ 15.2%, 73bp) | 1 | 7.45% | | 1.06% | |
-
-On a per-year basis, TD's own figure for Series 3686F (0.52%) is close to the median of its US index notes (0.56%). The base-case 6.30% is at the top of the index/ETF range in total (maximum 6.31%); at 0.90% a year it is inside the per-year range.
-
-![Disclosed fee vs term](figures/td_fee_vs_term.png)
-
-**From the base value of 93.70 to TD's 96.34**
-
-| Step | $ | Share of the $2.64 gap |
-|---|---|---|
-| Credit spread alone: 73bp → 0bp at σ 14.18% | +1.82 | 69% |
-| Volatility alone: σ 14.18% → 12.14% at 73bp | +2.64 | 100% |
-| Sequential, step 1: 73bp → 0bp at σ 14.18% | +1.82 | 69% |
-| Sequential, step 2: σ 14.18% → 13.56% at 0bp | +0.82 | 31% |
-
-The two "alone" effects overlap, so any split between them is approximate. The sequential path (spread first, then volatility) adds up to the gap. About two-thirds of the difference comes from discounting at TD's market spread; the rest from the volatility assumption.
-
-TD's $96.34 is stated as of the pricing supplement date (Sept 15, 2026); repricing on that date's curve changes the fair value by −$0.01 (93.69 vs 93.70), so the ten days between the two dates do not explain the gap ([scripts/sept15_check.py](scripts/sept15_check.py)).
-
-That two-thirds matches how TD says it computes estimated values. From TD's pricing supplement dated March 10, 2025 ([filing](https://www.sec.gov/Archives/edgar/data/947263/000114036125007830/ef20045143_424b2.htm)):
-
-> "The internal funding rate used in the determination of the estimated value of the Notes generally represents a discount from the credit spreads for our conventional, fixed-rate debt securities and the borrowing rate we would pay for our conventional, fixed-rate debt securities. [...] If the interest rate implied by the credit spreads for our conventional, fixed-rate debt securities, or the borrowing rate we would pay for our conventional, fixed-rate debt securities were to be used, we would expect the economic terms of the Notes to be more favorable to you."
-
-All 20 index filings in the sample contain the same wording. An estimated value computed at an internal funding rate is therefore higher than one discounted at TD's market credit spread, as this model does at 73bp.
-
-The US sample differs from Series 3686F in several ways, so the comparison is indicative only:
-- The US notes are mostly worst-of notes on US equity indices and ETFs, with higher coupons.
-- Their terms are 3 to 5 years, not 7.
-- Most include underwriting discounts of up to $34 per $1,000 in the fee; Series 3686F pays no selling commission (only an independent agent fee of up to 0.15%).
+![Fair value heatmap](figures/fig3_fv_heatmap.png)
 
 ### Historical replay
 
-The note was replayed on real prices: one note per month, issued on the last trading day on or before the 25th, with the AR index rebuilt from the ETF's adjusted closes using the same daily rule and 200-point decrement ([src/replay.py](src/replay.py), [scripts/replay_all.py](scripts/replay_all.py), [scripts/replay_compare.py](scripts/replay_compare.py)). ZUT (utilities) only starts in 2010. XIU (S&P/TSX 60) stands in as a broad index going back to 1999, so the 2000–02 and 2008 crashes are covered.
+Of 500 finished notes (313 XIU, 187 ZUT), 91% and 100% were called, about half at month 12. Three XIU notes lost capital (2000-08, 2008-05 and 2008-06 issues); no ZUT note did. Mean IRRs were 8.2% (XIU) and 8.6% (ZUT) against a GoC yield at issue of 2.8% and 2.0%. Over the same 7 years, with called cash reinvested at GoC, the note returned 4.2% and 3.6% a year against 7.8% and 8.8% for holding the ETF, beating it in 20% and 10% of notes; the exception is 2007–08, when XIU notes beat the ETF 79% of the time. Realized volatility (14.1% and 14.2%) was close to the 14.18% priced, so the excess over GoC came from equity growth, not a volatility premium. The risk-neutral model expected 64% of notes to be called and 29% to end below the barrier; history was kinder because the model grows the index at the risk-free rate, below the 4.96% decrement, while the ETFs grew well above it.
 
-Of the finished notes (313 XIU, 187 ZUT), 91% and 100% were called, and about half of all notes at month 12. Only three XIU notes lost money (2000-08, 2008-05 and 2008-06 issues); no ZUT note did. Mean IRRs were 8.2% (XIU) and 8.6% (ZUT), against a mean 7-year GoC yield at issue of 2.8% and 2.0%. Over the same 7 years from issue, with the note's cash flows reinvested at the GoC 7-year yield at issue, the note returned a mean 4.2% (XIU) and 3.6% (ZUT) a year, against 7.8% and 8.8% for holding the ETF; the note beat holding in 20% and 10% of notes (226 XIU and 118 ZUT notes with a full 7-year window and a GoC yield). The comparison assumes a called note's cash sits in GoC bonds until year 7, so it is a conservative case for the note: investors who roll into a new note would narrow the gap, but early calls also expose them to reinvestment risk. This replaces a comparison over each note's own life, which set a one-year note against a one-year stock return after an early call and ignored what the investor earned on the cash afterwards.
+![Historical replay](figures/fig5_replay_irr.png)
 
-History beat the risk-neutral pricer (64% called, 29% below 75% at maturity) because the pricer grows the index at the risk-free rate, below the 4.96% decrement, while the ETFs actually grew well above it. Realized volatility averaged 14.1% (XIU) and 14.2% (ZUT), close to the 14.18% priced, so the excess return came from equity growth, not a volatility premium. The 14.18% is itself historical, not market-implied.
+Explore the replay by proxy and issue year in the [Tableau dashboard](https://public.tableau.com/app/profile/paul.shyamala/viz/TDAutocallableHistoricalReplay/Dashboard1).
 
-Limitations: the 7-year notes overlap, so there are only about 2 (ZUT) and 3–4 (XIU) independent windows. 2010–2025 was a strong period for Canadian utilities. Notes issued after late 2019 count only if already called. ZUT's MER (0.61%) is assumed; adding it back changes the mean IRR by less than 0.01 points.
+## Conclusions
 
-![Historical replay: IRR vs GoC and holding the ETF](figures/replay_irr.png)
+On market inputs the note is worth \$93.70 per \$100; the \$6.30 difference from the issue price reflects the cost of embedded features, hedging and distribution, and most of the gap to TD's \$96.34 comes from TD's funding rate. Historically the note paid well above GoC bonds but trailed holding the ETF in most 7-year windows, winning mainly when issued just before a crash. It suits income investors with a flat-to-rising view who accept capped upside, reinvestment risk, TD credit risk and losses in a deep, lasting crash.
 
-**Interactive dashboard:** [Tableau Public](https://public.tableau.com/app/profile/paul.shyamala/viz/TDAutocallableHistoricalReplay/Dashboard1)
+## Limitations
 
-Filter by XIU or ZUT to see IRR against the GoC yield by issue date, the outcome mix by issue year, and IRR against volatility in the year before issue. Built from data/processed/tableau_replay.csv.
+- Constant volatility ignores the skew, so the model likely overstates the note's value.
+- The credit spread is an assumption, which is why a range of spreads is shown.
+- Replay windows overlap (about 2 independent 7-year windows for ZUT, 3–4 for XIU), so the results are descriptive.
+- Proxy data is imperfect: XIU is not a utilities index, ZUT's history is short and its 0.61% MER is assumed.
+- The 7-year ETF comparison assumes called cash sits in GoC bonds, a conservative case for the note.
+- No secondary-market or early-sale pricing is modelled.
 
-### Key assumptions and limitations
+The full list is in [docs/methodology.md](docs/methodology.md#assumptions-and-limitations-full-list).
 
-- **Volatility** is the largest single input. The base case uses ZUT's 5-year volatility (14.18%); the ZUT and XUT ETFs stand in for the index, and no implied volatility for the index itself was available in the sources used. The index's own volatility was 17.79% since 2019 but only 10.55% over the last 360 days (Solactive factsheet). Over 2019–2026, an AR index rebuilt from ZUT ended within about 4% of the real one; one rebuilt from XUT ended 14% below.
-- **Flat volatility:** a single constant volatility, with no skew, no stochastic volatility and no jumps. Equity skew makes downside moves more likely than GBM assumes, so the short put (14.43 in the base case) is probably understated, and the fair value overstated.
-- **Credit spread:** 73bp comes from TD's USD senior bonds. It is a proxy for the right spread, subject to the three caveats under "Credit spread" above.
-- **Discount curve:** the Government of Canada zero curve is used; dealers typically discount with a CORRA swap curve, which can differ from Government of Canada yields by several basis points.
-- **Deterministic rates:** interest rates do not move within a path, and rates are not correlated with the index.
-- **Risk-neutral value:** this is the cost of replicating the note, not its expected return. Real-world outcomes depend on the actual drift of utility stocks, which the pricing does not use.
+## How to run
 
-To rebuild the investment memo PDF ([docs/memo.md](docs/memo.md)): `cd docs && pandoc memo.md -f markdown-implicit_figures -o memo.pdf --pdf-engine=xelatex -V fontsize=11pt -V geometry:margin=2cm -H memo_header.tex --lua-filter=pagebreak.lua`
+Python 3.12, from the repo root; downloads need network access.
+
+```
+pip install -r requirements.txt
+python3 src/data.py                    # prices and GoC yields (fast)
+python3 scripts/fair_value.py          # slow, about 9 min; then fair_value_0bp.py and rebase.py (several min)
+python3 scripts/greeks.py              # a few min; sensitivity_figures.py is slow, about 5 min
+python3 scripts/replay_all.py          # about 15 s; then replay_compare.py and make_tableau_csv.py
+python3 -m pytest -q                   # about 1 min
+cd docs && pandoc memo.md -f markdown-implicit_figures -o memo.pdf --pdf-engine=xelatex -V fontsize=11pt -V geometry:margin=2cm -H memo_header.tex --lua-filter=pagebreak.lua
+```
+
+## License
+
+MIT; see [LICENSE](LICENSE).

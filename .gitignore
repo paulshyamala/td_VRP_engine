@@ -190,3 +190,19 @@ Guideline-Solactive*
 pricing_sup-*
 TDN7464*
 *.code-workspace
+
+# macOS
+.DS_Store
+
+# LaTeX build leftovers from the memo (pandoc normally cleans these up)
+docs/*.aux
+docs/*.log
+docs/*.out
+docs/*.toc
+docs/*.fls
+docs/*.fdb_latexmk
+docs/*.synctex.gz
+docs/*.tex.bak
+
+# The memo PDF is part of the project, unlike the source PDFs above
+!docs/memo.pdf

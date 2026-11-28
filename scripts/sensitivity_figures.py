@@ -10,7 +10,7 @@ and its cash flows are re-discounted at every spread.
 Run from the repo root:
     python3 scripts/sensitivity_figures.py
 Saves data/processed/heatmap_grid.csv, data/processed/fv_vs_start.csv,
-figures/fv_heatmap.png and figures/decrement_drag.png.
+figures/fig3_fv_heatmap.png and figures/fig4_decrement_drag.png.
 """
 import sys
 import time
@@ -33,8 +33,8 @@ from pricer import AR0, discounted_value, price_note, simulate_cash_flows  # noq
 PROCESSED = ROOT / "data" / "processed"
 GRID_OUT = PROCESSED / "heatmap_grid.csv"
 START_OUT = PROCESSED / "fv_vs_start.csv"
-HEATMAP_OUT = ROOT / "figures" / "fv_heatmap.png"
-DRAG_OUT = ROOT / "figures" / "decrement_drag.png"
+HEATMAP_OUT = ROOT / "figures" / "fig3_fv_heatmap.png"
+DRAG_OUT = ROOT / "figures" / "fig4_decrement_drag.png"
 
 N_PATHS = 100000
 SEED = 42

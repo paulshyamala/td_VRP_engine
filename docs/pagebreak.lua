@@ -5,8 +5,8 @@
 -- "6. Limitations" heading makes Exhibit 2 come out before that section.
 
 local sizes = {
-  ["fee_waterfall.png"] = {height = "35%"},
-  ["replay_irr.png"] = {width = "100%", height = "55%"},
+  ["fig1_fee_waterfall.png"] = {height = "35%"},
+  ["fig5_replay_irr.png"] = {width = "100%", height = "55%"},
 }
 
 -- The size table for a paragraph that is just one exhibit image, or nil.
