@@ -218,7 +218,7 @@ def plot_figure(notes):
             ax.grid(axis="y", color="#e5e4e0", linewidth=0.8)
             ax.set_axisbelow(True)
 
-    fig.suptitle("Figure 5. Historical replay: note IRR vs GoC and vs holding the ETF",
+    fig.suptitle("Historical replay: note IRR vs GoC and vs holding the ETF",
                  fontsize=14, x=0.01, ha="left")
     fig.text(0.01, 0.945, "Overlapping 7-year notes; ~2 (ZUT) and ~3-4 (XIU) independent windows. "
              "Finished notes only.", fontsize=10, color=GREY, ha="left")

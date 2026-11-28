@@ -225,3 +225,5 @@ Filter by XIU or ZUT to see IRR against the GoC yield by issue date, the outcome
 - **Discount curve:** the Government of Canada zero curve is used; dealers typically discount with a CORRA swap curve, which can differ from Government of Canada yields by several basis points.
 - **Deterministic rates:** interest rates do not move within a path, and rates are not correlated with the index.
 - **Risk-neutral value:** this is the cost of replicating the note, not its expected return. Real-world outcomes depend on the actual drift of utility stocks, which the pricing does not use.
+
+To rebuild the investment memo PDF ([docs/memo.md](docs/memo.md)): `cd docs && pandoc memo.md -f markdown-implicit_figures -o memo.pdf --pdf-engine=xelatex -V fontsize=11pt -V geometry:margin=2cm -H memo_header.tex --lua-filter=pagebreak.lua`
